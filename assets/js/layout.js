@@ -165,13 +165,25 @@
     <i class="bi bi-person-circle"></i> Mi Perfil
   </a>
 
-  <a class="nav-link" href="${P}auditoria.html"
-     data-page="auditoria">
-    <i class="bi bi-clipboard-data-fill"></i> Registro de Auditoría
-  </a>
+<a class="nav-link" href="${P}auditoria.html"
+         data-page="auditoria">
+        <i class="bi bi-clipboard-data-fill"></i> Registro de Auditoría
+      </a>
 
-</div>
-</div>
+      <!-- ══════ MÓDULO 4: EMPRESAS Y CONVENIOS ══════ -->
+      <div class="menu-header">Empresas y Convenios</div>
+
+      <a class="nav-link collapse-toggle" data-bs-toggle="collapse" href="#menuConvenios" role="button" aria-expanded="false" aria-controls="menuConvenios">
+        <i class="bi bi-building-fill"></i> Empresas y Convenios
+      </a>
+      <div class="collapse sidebar-submenu" id="menuConvenios">
+        <a class="nav-link" href="${P}convenio-form.html" data-page="convenio-form">
+          Gestión de Convenios
+        </a>
+      </div>
+
+    </div>
+  </div>
   `;
 
   // ───── TOPBAR HTML BUILDER ─────
