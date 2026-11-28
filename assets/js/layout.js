@@ -132,15 +132,61 @@
         <i class="bi bi-folder-symlink-fill"></i> Plantillas Descargables
       </a>
 
-    </div>
+      
+<!-- ══════ MÓDULO 4: SEGURIDAD Y USUARIOS ══════ -->
+<div class="menu-header mt-3">Seguridad y Usuarios</div>
+
+<a class="nav-link collapse-toggle" data-bs-toggle="collapse"
+   href="#menuSeguridad" role="button"
+   aria-expanded="false" aria-controls="menuSeguridad">
+  <i class="bi bi-shield-lock-fill"></i> Seguridad y Usuarios
+</a>
+
+
+<div class="collapse sidebar-submenu" id="menuSeguridad">
+
+  <a class="nav-link" href="${P}usuarios-listados.html"
+     data-page="usuarios-listado">
+    <i class="bi bi-people-fill"></i> Listado de Usuarios
+  </a>
+
+  <a class="nav-link" href="${P}usuarios-registro.html"
+     data-page="usuarios-registro">
+    <i class="bi bi-person-plus-fill"></i> Registro de Usuarios
+  </a>
+
+  <a class="nav-link" href="${P}roles.html"
+     data-page="roles">
+    <i class="bi bi-shield-lock-fill"></i> Roles y Permisos
+  </a>
+
+  <a class="nav-link" href="${P}perfil.html"
+     data-page="perfil">
+    <i class="bi bi-person-circle"></i> Mi Perfil
+  </a>
+
+  <a class="nav-link" href="${P}auditoria.html"
+     data-page="auditoria">
+    <i class="bi bi-clipboard-data-fill"></i> Registro de Auditoría
+  </a>
+
+</div>
+</div>
   `;
 
   // ───── TOPBAR HTML BUILDER ─────
   function getTopbarHTML(activePage) {
-    const isDocModule = ['eval-listado', 'eval-rubrica', 'inf-gestion', 'doc-carga', 'doc-plantillas'].includes(activePage);
-    const userName = isDocModule ? 'Russell Quijije' : 'Stin Sánchez';
-    const userRole = isDocModule ? 'Docente / Evaluador' : 'Coordinador';
-    const userAvatar = isDocModule ? 'RQ' : 'SM';
+    
+const isDocModule = ['eval-listado', 'eval-rubrica', 'inf-gestion', 'doc-carga', 'doc-plantillas'].includes(activePage);
+
+const isSecurityModule = ['usuarios-listado', 'usuarios-registro', 'roles', 'perfil', 'auditoria'].includes(activePage);
+
+const userName = isSecurityModule ? 'Jennifer Malavé' : isDocModule ? 'Russell Quijije' : 'Stin Sánchez';
+
+const userRole = isSecurityModule ? 'Administradora' : isDocModule ? 'Docente / Evaluador' : 'Coordinador';
+
+const userAvatar = isSecurityModule ? 'JM' : isDocModule ? 'RQ' : 'SM';
+
 
     return `
     <div class="d-flex align-items-center gap-3">
