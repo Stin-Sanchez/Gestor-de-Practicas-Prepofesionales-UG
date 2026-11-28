@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roles y Permisos — Gestión de Prácticas</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/custom.css" rel="stylesheet">
+</head>
+
+<body data-page="roles" data-section="Seguridad y Usuarios">
+
+  <div class="wrapper">
+    <aside id="sidebar"></aside>
+    <div class="sidebar-overlay"></div>
+
+    <div class="main-content">
+      <nav id="topbar"></nav>
+
+      <div class="content">
+
+        <!-- Encabezado -->
+        <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div>
+            <h2>Roles y Permisos</h2>
+            <p>Administración de roles y permisos de acceso al sistema</p>
+          </div>
+          <button type="button" class="btn btn-primary"
+                  data-bs-toggle="modal" data-bs-target="#modalRol">
+            <i class="bi bi-plus-circle me-1"></i>
+            Nuevo Rol
+          </button>
+        </div>
+
+        <!-- Tarjetas -->
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-sm-6 col-xl-4">
+            <div class="card stat-card h-100">
+              <div class="card-body d-flex align-items-center justify-content-between">
+                <div>
+                  <div class="stat-value">5</div>
+                  <div class="stat-label">Roles Registrados</div>
+                </div>
+                <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+                  <i class="bi bi-shield-lock-fill"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-xl-4">
+            <div class="card stat-card h-100">
+              <div class="card-body d-flex align-items-center justify-content-between">
+                <div>
+                  <div class="stat-value">5</div>
+                  <div class="stat-label">Roles Activos</div>
+                </div>
+                <div class="stat-icon bg-success bg-opacity-10 text-success">
+                  <i class="bi bi-check-circle-fill"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-xl-4">
+            <div class="card stat-card h-100">
+              <div class="card-body d-flex align-items-center justify-content-between">
+                <div>
+                  <div class="stat-value">5</div>
+                  <div class="stat-label">Tipos de Usuario</div>
+                </div>
+                <div class="stat-icon bg-info bg-opacity-10 text-info">
+                  <i class="bi bi-people-fill"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabla de roles -->
+        <div class="table-container">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Rol</th>
+                  <th>Descripción</th>
+                  <th>Estado</th>
+                  <th class="text-center">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td><strong>Administrador</strong></td>
+                  <td>Administra usuarios, roles y configuración del sistema.</td>
+                  <td><span class="badge bg-success">Activo</span></td>
+                  <td class="text-center">
+                    <button type="button" class="btn btn-outline-primary btn-action btn-editar"
+                      data-rol="Administrador"
+                      data-descripcion="Administra usuarios, roles y configuración del sistema."
+                      title="Editar">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>2</td>
+                  <td><strong>Coordinador</strong></td>
+                  <td>Supervisa las prácticas y gestiona asignaciones y validaciones.</td>
+                  <td><span class="badge bg-success">Activo</span></td>
+                  <td class="text-center">
+                    <button type="button" class="btn btn-outline-primary btn-action btn-editar"
+                      data-rol="Coordinador"
+                      data-descripcion="Supervisa las prácticas y gestiona asignaciones y validaciones."
+                      title="Editar">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>3</td>
+                  <td><strong>Tutor Académico</strong></td>
+                  <td>Realiza seguimiento y evaluación académica de estudiantes.</td>
+                  <td><span class="badge bg-success">Activo</span></td>
+                  <td class="text-center">
+                    <button type="button" class="btn btn-outline-primary btn-action btn-editar"
+                      data-rol="Tutor Académico"
+                      data-descripcion="Realiza seguimiento y evaluación académica de estudiantes."
+                      title="Editar">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>4</td>
+                  <td><strong>Tutor Empresarial</strong></td>
+                  <td>Supervisa y evalúa las actividades del estudiante en la empresa.</td>
+                  <td><span class="badge bg-success">Activo</span></td>
+                  <td class="text-center">
+                    <button type="button" class="btn btn-outline-primary btn-action btn-editar"
+                      data-rol="Tutor Empresarial"
+                      data-descripcion="Supervisa y evalúa las actividades del estudiante en la empresa."
+                      title="Editar">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>5</td>
+                  <td><strong>Estudiante</strong></td>
+                  <td>Consulta sus prácticas, documentos y horas registradas.</td>
+                  <td><span class="badge bg-success">Activo</span></td>
+                  <td class="text-center">
+                    <button type="button" class="btn btn-outline-primary btn-action btn-editar"
+                      data-rol="Estudiante"
+                      data-descripcion="Consulta sus prácticas, documentos y horas registradas."
+                      title="Editar">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Matriz de permisos -->
+        <div class="form-section mt-4">
+          <div class="form-section-title">
+            <i class="bi bi-key-fill"></i>
+            Permisos por Rol
+          </div>
+
+          <p class="text-muted small">
+            Distribución referencial de los permisos asignados a cada rol.
+          </p>
+
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle text-center">
+              <thead class="table-light">
+                <tr>
+                  <th class="text-start">Permiso</th>
+                  <th>Administrador</th>
+                  <th>Coordinador</th>
+                  <th>Tutor Académico</th>
+                  <th>Tutor Empresarial</th>
+                  <th>Estudiante</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-start">Gestionar usuarios</td>
+                  <td>✔</td><td>—</td><td>—</td><td>—</td><td>—</td>
+                </tr>
+                <tr>
+                  <td class="text-start">Gestionar roles y permisos</td>
+                  <td>✔</td><td>—</td><td>—</td><td>—</td><td>—</td>
+                </tr>
+                <tr>
+                  <td class="text-start">Asignar prácticas</td>
+                  <td>✔</td><td>✔</td><td>—</td><td>—</td><td>—</td>
+                </tr>
+                <tr>
+                  <td class="text-start">Evaluar estudiantes</td>
+                  <td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>—</td>
+                </tr>
+                <tr>
+                  <td class="text-start">Consultar prácticas</td>
+                  <td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td>
+                </tr>
+                <tr>
+                  <td class="text-start">Cargar documentos propios</td>
+                  <td>✔</td><td>—</td><td>—</td><td>—</td><td>✔</td>
+                </tr>
+                <tr>
+                  <td class="text-start">Consultar auditoría</td>
+                  <td>✔</td><td>—</td><td>—</td><td>—</td><td>—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de rol -->
+  <div class="modal fade" id="modalRol" tabindex="-1"
+       aria-labelledby="modalRolTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="formRol">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalRolTitulo">Nuevo Rol</h5>
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="nombreRol" class="form-label">Nombre del Rol</label>
+              <input type="text" class="form-control" id="nombreRol" required>
+            </div>
+            <div class="mb-3">
+              <label for="descripcionRol" class="form-label">Descripción</label>
+              <textarea class="form-control" id="descripcionRol"
+                        rows="3" required></textarea>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary"
+                    data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar Rol</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    const modalRol = new bootstrap.Modal(document.getElementById('modalRol'));
+
+    document.querySelectorAll('.btn-editar').forEach(function(boton) {
+      boton.addEventListener('click', function() {
+        document.getElementById('modalRolTitulo').textContent = 'Editar Rol';
+        document.getElementById('nombreRol').value = this.dataset.rol;
+        document.getElementById('descripcionRol').value = this.dataset.descripcion;
+        modalRol.show();
+      });
+    });
+
+    document.querySelector('[data-bs-target="#modalRol"]').addEventListener('click', function() {
+      document.getElementById('modalRolTitulo').textContent = 'Nuevo Rol';
+      document.getElementById('formRol').reset();
+    });
+
+    document.getElementById('formRol').addEventListener('submit', function(event) {
+      event.preventDefault();
+      alert('Formulario validado. Los cambios son de demostración.');
+      modalRol.hide();
+    });
+  </script>
+
+</body>
+</html>
