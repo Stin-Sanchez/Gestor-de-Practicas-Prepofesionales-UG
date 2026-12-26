@@ -1,0 +1,6 @@
+{
+  "name": "ug/gestion-practicas",
+  "description": "Gestión de prácticas preprofesionales (PHP puro, MVC)",
+  "require": { "php": ">=8.3", "ext-pdo": "*" },
+  "autoload": { "psr-4": { "App\\": "app/" } }
+}
