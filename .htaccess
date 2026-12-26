@@ -1,0 +1,3 @@
+RewriteEngine On
+RewriteRule ^api(/.*)?$ api/index.php [L,QSA]
+RewriteRule ^(\.env|\.git|composer|Dockerfile|compose|app/|config/|database/|storage/|tests/|vendor/) - [F,L]

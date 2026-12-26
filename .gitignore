@@ -9,3 +9,11 @@ Thumbs.db
 
 # Node (si se usa a futuro)
 node_modules/
+
+# App
+.env
+vendor/
+storage/uploads/*
+storage/logs/*
+!storage/uploads/.gitkeep
+!storage/logs/.gitkeep

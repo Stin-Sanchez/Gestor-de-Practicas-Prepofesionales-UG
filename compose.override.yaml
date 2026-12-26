@@ -8,4 +8,4 @@ services:
       - ./config/php.dev.ini:/usr/local/etc/php/conf.d/zz-dev.ini:ro
   db:
     ports:
-      - "127.0.0.1:3307:3306"         # para DBeaver en dev
+      - "127.0.0.1:5433:5432"         # para DBeaver en dev
