@@ -3,7 +3,7 @@ services:
     build: .
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8081:80"        # solo local: Caddy entra por aquí
+      - "127.0.0.1:${APP_PORT:-8081}:80"        # solo local: Caddy entra por aquí
     env_file: .env
     depends_on:
       db: { condition: service_healthy }
