@@ -126,7 +126,14 @@
     if (btn) btn.onclick = onRetry;
   }
 
-  window.AppUI = { api, toast, mostrarErrorBanner, limpiarErrorBanner, errorTabla, esc };
+  function cargandoTabla(tbody, cols, texto = 'Cargando registros...') {
+    if (!tbody) return;
+    tbody.innerHTML = `<tr><td colspan="${cols}" class="text-center text-muted py-4">
+      <span class="spinner-border spinner-border-sm text-primary me-2" role="status" aria-hidden="true"></span>${esc(texto)}
+    </td></tr>`;
+  }
+
+  window.AppUI = { api, toast, mostrarErrorBanner, limpiarErrorBanner, errorTabla, cargandoTabla, esc };
 
   document.addEventListener('DOMContentLoaded', function () {
     const wrapper = document.querySelector('.wrapper');

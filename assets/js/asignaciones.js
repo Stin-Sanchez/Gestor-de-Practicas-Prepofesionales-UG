@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const { api, toast, errorTabla, esc } = window.AppUI;
+  const { api, toast, errorTabla, cargandoTabla, esc } = window.AppUI;
   const $ = id => document.getElementById(id);
   const debounce = (fn, ms = 250) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 
@@ -67,7 +67,16 @@
       if (opt) $('selectEstudiante').value = opt.value;
     });
 
+    const hoy = new Date().toISOString().slice(0, 10);
+    if (!$('fechaInicio').value) $('fechaInicio').value = hoy;
+    $('fechaFin').min = $('fechaInicio').value;
+    $('fechaInicio').addEventListener('change', () => {
+      $('fechaFin').min = $('fechaInicio').value;
+      if ($('fechaFin').value && $('fechaFin').value < $('fechaInicio').value) $('fechaFin').value = $('fechaInicio').value;
+    });
+
     async function cargar() {
+      cargandoTabla($('tbodyAsignaciones'), 7);
       const p = new URLSearchParams(Object.entries({
         q: $('busquedaTabla').value.trim(),
         estado: $('filtroEstado').value,
@@ -190,6 +199,7 @@
     llenar($('filtroCarreraSelect'), cat.carreras);
 
     async function cargar() {
+      cargandoTabla($('tbodyEstadoPractica'), 8);
       const p = new URLSearchParams(Object.entries({
         q: $('busquedaTabla').value.trim(),
         estado: $('filtroEstadoSelect').value,

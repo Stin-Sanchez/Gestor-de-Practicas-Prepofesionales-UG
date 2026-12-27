@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const { api, toast, errorTabla, esc } = window.AppUI;
+  const { api, toast, errorTabla, cargandoTabla, esc } = window.AppUI;
   const $ = id => document.getElementById(id);
   const debounce = (fn, ms = 250) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 
@@ -167,6 +167,7 @@
       renderVacantes();
       return;
     }
+    cargandoTabla($('tbodyPostulaciones'), 6);
     const res = await api('GET', `/api/postulaciones?estudianteId=${est.id}`);
     postulaciones = res.data;
     renderPostulaciones(res.meta);
@@ -261,6 +262,7 @@
 
       const noApto = est.estadoRequisitos !== 'Habilitado';
       $('alertaRequisitosModal').classList.toggle('d-none', !noApto);
+      $('linkCompletarReq').href = `estudiantes-registro.html?id=${est.id}`;
       $('btnConfirmarPostulacion').disabled = noApto;
     });
 

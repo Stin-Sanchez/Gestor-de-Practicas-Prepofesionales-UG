@@ -207,7 +207,7 @@
 
         <!-- MODAL: Postulación a Vacante (Gestalt: Cierre, Proximidad y Región Común) -->
         <div class="modal fade" id="modalPostulacion" tabindex="-1" aria-labelledby="modalPostulacionLabel" aria-hidden="true">
-          <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
             <div class="modal-content border-0 shadow">
               <div class="modal-header bg-primary text-white">
                 <h5 class="modal-title fw-bold" id="modalPostulacionLabel">
@@ -223,6 +223,7 @@
                   <div class="alert alert-warning d-none mb-3" id="alertaRequisitosModal">
                     <i class="bi bi-exclamation-triangle-fill me-2"></i>
                     <span>Este estudiante tiene requisitos pendientes u observados y no puede postular hasta completarlos.</span>
+                    <a href="estudiantes-registro.html" id="linkCompletarReq" class="alert-link ms-1">Completar requisitos</a>
                   </div>
 
                   <!-- Sección 1 del Formulario: Vacante Seleccionada -->
@@ -335,7 +336,7 @@
 
         <!-- MODAL: Detalle de Postulación Existente -->
         <div class="modal fade" id="modalDetallePostulacion" tabindex="-1" aria-labelledby="modalDetalleLabel" aria-hidden="true">
-          <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content border-0 shadow">
               <div class="modal-header">
                 <h5 class="modal-title fw-bold" id="modalDetalleLabel">
