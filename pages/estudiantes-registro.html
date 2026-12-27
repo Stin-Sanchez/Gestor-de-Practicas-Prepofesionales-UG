@@ -159,14 +159,11 @@
 
               <!-- Género -->
               <div class="col-12 col-md-4">
-                <label for="genero" class="form-label">Género</label>
+                <label for="generoId" class="form-label">Género</label>
                 <div class="input-group">
                   <span class="input-group-text"><i class="bi bi-gender-ambiguous"></i></span>
-                  <select class="form-select" id="genero" name="genero">
+                  <select class="form-select" id="generoId" name="generoId">
                     <option value="" selected>Seleccionar género...</option>
-                    <option value="Femenino">Femenino</option>
-                    <option value="Masculino">Masculino</option>
-                    <option value="No especifica">No especifica</option>
                   </select>
                 </div>
               </div>
@@ -221,21 +218,11 @@
 
               <!-- Nivel / Semestre -->
               <div class="col-12 col-md-4">
-                <label for="semestre" class="form-label">Nivel / Semestre Cursado <span class="text-danger">*</span></label>
+                <label for="nivelId" class="form-label">Nivel / Semestre Cursado <span class="text-danger">*</span></label>
                 <div class="input-group">
                   <span class="input-group-text"><i class="bi bi-layers-fill"></i></span>
-                  <select class="form-select" id="semestre" name="semestre" required>
-                    <option value="" disabled selected>Seleccione el semestre (1 al 10)...</option>
-                    <option value="1">1er Semestre (Nivel 1)</option>
-                    <option value="2">2do Semestre (Nivel 2)</option>
-                    <option value="3">3er Semestre (Nivel 3)</option>
-                    <option value="4">4to Semestre (Nivel 4)</option>
-                    <option value="5">5to Semestre (Nivel 5)</option>
-                    <option value="6">6to Semestre (Nivel 6 — Prácticas I)</option>
-                    <option value="7">7mo Semestre (Nivel 7 — Prácticas I)</option>
-                    <option value="8">8vo Semestre (Nivel 8 — Prácticas II)</option>
-                    <option value="9">9no Semestre (Nivel 9 — Prácticas II)</option>
-                    <option value="10">10mo Semestre (Nivel 10 — Titulación)</option>
+                  <select class="form-select" id="nivelId" name="nivelId" required>
+                    <option value="" disabled selected>Seleccione el nivel...</option>
                   </select>
                 </div>
               </div>
@@ -253,13 +240,11 @@
 
               <!-- Jornada / Modalidad -->
               <div class="col-12 col-md-4">
-                <label for="jornada" class="form-label">Jornada de Estudio</label>
+                <label for="jornadaId" class="form-label">Jornada de Estudio <span class="text-danger">*</span></label>
                 <div class="input-group">
                   <span class="input-group-text"><i class="bi bi-sun"></i></span>
-                  <select class="form-select" id="jornada" name="jornada">
-                    <option value="Matutina">Matutina (07:00 - 13:00)</option>
-                    <option value="Vespertina">Vespertina (13:00 - 18:00)</option>
-                    <option value="Nocturna" selected>Nocturna (18:00 - 22:00)</option>
+                  <select class="form-select" id="jornadaId" name="jornadaId" required>
+                    <option value="" disabled selected>Seleccione la jornada...</option>
                   </select>
                 </div>
               </div>
@@ -294,67 +279,8 @@
             </div>
             <p class="text-muted small mb-3">Marque y corrobore el cumplimiento de cada requisito reglamentario para que el expediente sea marcado como <strong>Habilitado</strong> en la asignación de prácticas preprofesionales.</p>
 
-            <div class="row g-3">
-              <!-- Requisito 1: Matrícula Vigente -->
-              <div class="col-12 col-md-6">
-                <div class="p-3 border rounded-3 h-100 bg-light-subtle d-flex align-items-start gap-3">
-                  <div class="form-check pt-1">
-                    <input class="form-check-input fs-5" type="checkbox" id="reqMatricula" name="reqMatricula" checked>
-                  </div>
-                  <div>
-                    <label class="form-check-label fw-bold text-dark mb-1 d-block" for="reqMatricula">
-                      Matrícula Vigente <span class="badge bg-primary ms-1">Obligatorio</span>
-                    </label>
-                    <p class="text-muted small mb-0">El estudiante consta formalmente matriculado en el ciclo académico 2026-2027 CI sin adeudos académicos ni administrativos.</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Requisito 2: Mínimo Créditos Aprobados -->
-              <div class="col-12 col-md-6">
-                <div class="p-3 border rounded-3 h-100 bg-light-subtle d-flex align-items-start gap-3">
-                  <div class="form-check pt-1">
-                    <input class="form-check-input fs-5" type="checkbox" id="reqCreditos" name="reqCreditos" checked>
-                  </div>
-                  <div>
-                    <label class="form-check-label fw-bold text-dark mb-1 d-block" for="reqCreditos">
-                      Mínimo de Créditos Aprobados <span class="badge bg-primary ms-1">Obligatorio</span>
-                    </label>
-                    <p class="text-muted small mb-0">Cumple con un mínimo del 60% de créditos aprobados de la malla curricular respectiva (a partir de 6to semestre).</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Requisito 3: Seguro Estudiantil -->
-              <div class="col-12 col-md-6">
-                <div class="p-3 border rounded-3 h-100 bg-light-subtle d-flex align-items-start gap-3">
-                  <div class="form-check pt-1">
-                    <input class="form-check-input fs-5" type="checkbox" id="reqSeguro" name="reqSeguro" checked>
-                  </div>
-                  <div>
-                    <label class="form-check-label fw-bold text-dark mb-1 d-block" for="reqSeguro">
-                      Seguro Estudiantil <span class="badge bg-primary ms-1">Obligatorio</span>
-                    </label>
-                    <p class="text-muted small mb-0">Póliza universitaria de accidentes personales y cobertura médica vigente otorgada por la Universidad de Guayaquil.</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Requisito 4: Certificado de No Impedimento -->
-              <div class="col-12 col-md-6">
-                <div class="p-3 border rounded-3 h-100 bg-light-subtle d-flex align-items-start gap-3">
-                  <div class="form-check pt-1">
-                    <input class="form-check-input fs-5" type="checkbox" id="reqImpedimento" name="reqImpedimento" checked>
-                  </div>
-                  <div>
-                    <label class="form-check-label fw-bold text-dark mb-1 d-block" for="reqImpedimento">
-                      Certificado de No Impedimento <span class="badge bg-primary ms-1">Obligatorio</span>
-                    </label>
-                    <p class="text-muted small mb-0">Constancia digital de no registrar sanciones disciplinarias emitida por el Decanato o Secretaría General.</p>
-                  </div>
-                </div>
-              </div>
-
+            <div class="row g-3" id="contenedorRequisitos"></div>
+            <div class="row g-3 mt-1">
               <!-- Archivo de Respaldo Digital Opcional -->
               <div class="col-12 mt-3">
                 <label for="archivoExpediente" class="form-label">Adjuntar Expediente de Respaldo Digital (Opcional - Formato PDF)</label>

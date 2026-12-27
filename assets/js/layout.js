@@ -101,6 +101,30 @@
         <i class="bi bi-file-earmark-check-fill"></i> Certificados
       </a>
 
+      <!-- ══════ MÓDULO MAESTROS Y CATÁLOGOS (3FN) ══════ -->
+      <div class="menu-header mt-3">Maestros y Catálogos</div>
+
+      <a class="nav-link collapse-toggle" data-bs-toggle="collapse" href="#menuMaestros" role="button" aria-expanded="false" aria-controls="menuMaestros">
+        <i class="bi bi-sliders"></i> Maestros
+      </a>
+      <div class="collapse sidebar-submenu" id="menuMaestros">
+        <a class="nav-link" href="${P}maestros-academicos.html" data-page="mae-academicos">
+          Catálogos Académicos
+        </a>
+        <a class="nav-link" href="${P}maestros-empresas.html" data-page="mae-empresas">
+          Empresas y Tutores
+        </a>
+        <a class="nav-link" href="${P}maestros-vacantes.html" data-page="mae-vacantes">
+          Vacantes y Áreas
+        </a>
+        <a class="nav-link" href="${P}maestros-reglas.html" data-page="mae-reglas">
+          Requisitos y Reglas
+        </a>
+        <a class="nav-link" href="${P}maestros-usuarios.html" data-page="mae-usuarios">
+          Usuarios y Roles
+        </a>
+      </div>
+
       <!-- ══════ MÓDULO 3: EVALUACIONES Y DOCUMENTOS ══════ -->
       <div class="menu-header mt-3">Evaluaciones y Documentos</div>
 
