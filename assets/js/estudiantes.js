@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const { api, toast, errorTabla, esc } = window.AppUI;
+  const { api, toast, errorTabla, cargandoTabla, esc } = window.AppUI;
   const API = '/api/estudiantes';
   const $ = id => document.getElementById(id);
   const iniciales = e => ((e.nombres[0] || '') + (e.apellidos[0] || '')).toUpperCase();
@@ -103,6 +103,10 @@
     };
     $('carreraId').addEventListener('change', facultad);
 
+    const maxNac = new Date();
+    maxNac.setFullYear(maxNac.getFullYear() - 15);
+    $('fechaNacimiento').max = maxNac.toISOString().slice(0, 10);
+
     const form = $('registroEstudianteForm');
     const editId = new URLSearchParams(location.search).get('id');
     const tbody = $('tbodyEstudiantes');
@@ -111,6 +115,7 @@
 
     async function cargar(p = page) {
       page = p;
+      cargandoTabla(tbody, 8);
       try {
         const { data, meta } = await consultar({
           estado: 'Activo', page, perPage: 6,
@@ -261,6 +266,7 @@
 
     async function cargar(p = page) {
       page = p;
+      cargandoTabla(tbody, 9);
       try {
         const { data, meta } = await consultar({
           page, perPage, q: $('inputBuscar').value.trim(), carreraId: $('selectCarrera').value,

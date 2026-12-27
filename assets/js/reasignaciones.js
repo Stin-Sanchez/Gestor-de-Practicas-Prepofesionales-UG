@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const { api, toast, errorTabla, esc } = window.AppUI;
+  const { api, toast, errorTabla, cargandoTabla, esc } = window.AppUI;
   const $ = id => document.getElementById(id);
   const debounce = (fn, ms = 250) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 
@@ -39,9 +39,25 @@
       $('bloqueNuevaEmpresa').style.display = t === 'empresa' ? 'block' : 'none';
       $('bloqueNuevoTutor').style.display = t === 'tutor' ? 'block' : 'none';
       $('bloqueCancelacion').style.display = t === 'cancelacion' ? 'block' : 'none';
+      $('selectNuevaEmpresa').required = t === 'empresa';
+      $('selectTutorEmpNuevo').required = t === 'empresa';
+      $('selectModalidadNueva').required = t === 'empresa';
+      $('selectNuevoTutor').required = t === 'tutor';
+      $('selectCausaCambioTutor').required = t === 'tutor';
+      $('selectMotivoCancelacion').required = t === 'cancelacion';
+      $('selectDisposicionHoras').required = t === 'cancelacion';
     }
     document.querySelectorAll('input[name="tipoCambio"]').forEach(r => r.addEventListener('change', actualizarBloques));
     actualizarBloques();
+
+    const syncContador = () => {
+      const len = $('textareaMotivo').value.trim().length;
+      const el = $('contadorMotivo');
+      el.textContent = `${len} / 20`;
+      el.className = `fw-semibold ${len >= 20 ? 'text-success' : 'text-muted'}`;
+    };
+    $('textareaMotivo').addEventListener('input', syncContador);
+    syncContador();
 
     function actualizarTutoresEmp() {
       const empId = $('selectNuevaEmpresa').value;
@@ -71,6 +87,7 @@
     }
 
     async function cargarSolicitudes() {
+      cargandoTabla($('tbodyReasignaciones'), 6);
       const p = new URLSearchParams(Object.entries({
         q: $('inputBuscarTabla').value.trim(),
         tipoCambio: $('filtroTipoSolicitud').value,
@@ -150,6 +167,7 @@
         form.reset();
         $('infoEstudianteBox').style.display = 'none';
         actualizarBloques();
+        syncContador();
         toast('Solicitud de cambio registrada exitosamente.', 'success');
         await cargarSolicitudes();
       } catch (err) {

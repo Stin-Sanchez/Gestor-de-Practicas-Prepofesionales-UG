@@ -202,7 +202,8 @@
                 <div class="row g-3">
                   <div class="col-12">
                     <label for="textareaMotivo" class="form-label">Motivo Detallado <span class="text-danger">*</span></label>
-                    <textarea class="form-control" id="textareaMotivo" name="detalleMotivo" rows="3" placeholder="Explique los fundamentos de la solicitud (mínimo 20 caracteres)..." required></textarea>
+                    <textarea class="form-control" id="textareaMotivo" name="detalleMotivo" rows="3" minlength="20" maxlength="2000" placeholder="Explique los fundamentos de la solicitud (mínimo 20 caracteres)..." required></textarea>
+                    <div class="form-text d-flex justify-content-between"><span>Incluya antecedentes y fechas relevantes (mínimo 20 caracteres).</span><span id="contadorMotivo" class="fw-semibold">0 / 20</span></div>
                   </div>
                   <div class="col-12">
                     <label for="inputFileEvidencia" class="form-label">Evidencia / Soporte (PDF, PNG o JPG, máx. 5 MB) <span class="text-danger">*</span></label>
@@ -309,7 +310,7 @@
         </div>
 
         <div class="modal fade" id="modalDetalleSolicitud" tabindex="-1" aria-hidden="true">
-          <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
             <div class="modal-content">
               <div class="modal-header border-bottom">
                 <h5 class="modal-title fw-bold"><i class="bi bi-file-earmark-text text-primary me-2"></i>Detalle de Solicitud de Cambio</h5>
