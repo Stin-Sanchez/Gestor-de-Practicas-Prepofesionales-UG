@@ -1,0 +1,110 @@
+name: CI/CD — Prácticas Preprofesionales
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      reset_db:
+        description: 'Reiniciar volumen de PostgreSQL (down -v) antes de levantar'
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Validar PHP, JS y Docker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_pgsql
+          tools: composer:v2
+
+      - name: Instalar autoload de Composer
+        run: composer install --no-interaction --no-progress
+
+      - name: Lint de sintaxis PHP
+        run: find api app tests -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Ejecutar pruebas unitarias PHP
+        run: |
+          php -d zend.assertions=1 -d assert.exception=1 tests/estudiante_test.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/postulacion_test.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/maestro_test.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/asignacion_test.php
+
+      - name: Configurar Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validar sintaxis JS
+        run: |
+          for f in assets/js/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
+      - name: Validar Compose y build Docker
+        run: |
+          cp .env.example .env
+          docker compose -f compose.yaml config > /dev/null
+          docker build -t gestion-practicas:ci .
+
+  deploy:
+    name: Deploy automático en servidor (self-hosted)
+    needs: ci
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: self-hosted
+    env:
+      DEPLOY_DIR: ${{ vars.DEPLOY_DIR || '/opt/darslab/deploy/test/Gestor-de-Practicas-Prepofesionales-UG' }}
+    steps:
+      - name: Actualizar repositorio y reiniciar contenedores
+        run: |
+          set -euo pipefail
+          if [ ! -d "$DEPLOY_DIR/.git" ]; then
+            echo "No existe repositorio en $DEPLOY_DIR" >&2
+            exit 1
+          fi
+          if [ ! -f "$DEPLOY_DIR/.env" ]; then
+            echo "Falta $DEPLOY_DIR/.env en el servidor" >&2
+            exit 1
+          fi
+
+          cd "$DEPLOY_DIR"
+          git -c safe.directory="$DEPLOY_DIR" fetch origin main
+          git -c safe.directory="$DEPLOY_DIR" checkout -B main origin/main
+
+          if [ "${{ inputs.reset_db }}" = "true" ]; then
+            docker compose -f compose.yaml down -v
+          fi
+
+          docker compose -f compose.yaml up -d --build --remove-orphans
+          docker image prune -f
+
+      - name: Verificar salud de la API local
+        run: |
+          set -euo pipefail
+          cd "$DEPLOY_DIR"
+          PORT=$(grep -E '^APP_PORT=' .env | cut -d= -f2 | tr -d '[:space:]' || true)
+          PORT="${PORT:-8081}"
+          for i in $(seq 1 15); do
+            if curl -fsS "http://127.0.0.1:${PORT}/api/catalogos" > /dev/null; then
+              echo "Deploy verificado en http://127.0.0.1:${PORT}"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "La API no respondió en 127.0.0.1:${PORT}" >&2
+          docker compose -f compose.yaml logs --tail=50 app
+          exit 1
