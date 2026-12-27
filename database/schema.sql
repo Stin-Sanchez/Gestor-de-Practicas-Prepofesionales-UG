@@ -286,3 +286,65 @@ CREATE TABLE postulaciones (
 CREATE INDEX ON postulaciones (estudiante_id);
 CREATE INDEX ON postulaciones (vacante_id);
 CREATE UNIQUE INDEX postulaciones_activas_unq ON postulaciones (estudiante_id, vacante_id) WHERE estado IN ('Pendiente','Aprobada');
+
+-- 7. ASIGNACIONES, REGISTRO DE HORAS Y REASIGNACIONES (3FN)
+CREATE TABLE asignaciones (
+  id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  estudiante_id INT NOT NULL REFERENCES estudiantes(id),
+  postulacion_id INT UNIQUE REFERENCES postulaciones(id),
+  empresa_id INT NOT NULL REFERENCES empresas(id),
+  vacante_id INT REFERENCES vacantes(id),
+  periodo_id SMALLINT NOT NULL REFERENCES periodos_academicos(id),
+  modalidad_id SMALLINT NOT NULL REFERENCES modalidades(id),
+  tutor_academico_id INT NOT NULL REFERENCES tutores_academicos(id),
+  tutor_empresarial_id INT NOT NULL REFERENCES tutores_empresariales(id),
+  fecha_inicio DATE NOT NULL,
+  fecha_fin DATE NOT NULL,
+  horas_requeridas SMALLINT NOT NULL DEFAULT 240 CHECK (horas_requeridas BETWEEN 40 AND 1000),
+  observaciones TEXT NOT NULL DEFAULT '',
+  estado VARCHAR(15) NOT NULL DEFAULT 'En Progreso' CHECK (estado IN ('Pendiente','En Progreso','Completada','Cancelada')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CHECK (fecha_fin >= fecha_inicio)
+);
+CREATE INDEX ON asignaciones (empresa_id);
+CREATE INDEX ON asignaciones (tutor_academico_id);
+CREATE INDEX ON asignaciones (estado);
+CREATE UNIQUE INDEX asignaciones_activas_unq ON asignaciones (estudiante_id) WHERE estado IN ('Pendiente','En Progreso');
+
+CREATE TABLE registros_horas (
+  id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  asignacion_id INT NOT NULL REFERENCES asignaciones(id) ON DELETE CASCADE,
+  fecha DATE NOT NULL DEFAULT CURRENT_DATE,
+  horas NUMERIC(5,2) NOT NULL CHECK (horas > 0 AND horas <= 240),
+  actividad VARCHAR(300) NOT NULL DEFAULT '',
+  estado VARCHAR(12) NOT NULL DEFAULT 'Aprobado' CHECK (estado IN ('Pendiente','Aprobado','Rechazado')),
+  observacion TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX ON registros_horas (asignacion_id);
+
+CREATE TABLE reasignaciones (
+  id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  asignacion_id INT NOT NULL REFERENCES asignaciones(id),
+  tipo_cambio VARCHAR(15) NOT NULL CHECK (tipo_cambio IN ('empresa','tutor','cancelacion')),
+  motivo_id SMALLINT REFERENCES motivos_reasignacion(id),
+  disposicion_horas_id SMALLINT REFERENCES disposiciones_horas(id),
+  empresa_anterior_id INT REFERENCES empresas(id),
+  empresa_nueva_id INT REFERENCES empresas(id),
+  tutor_academico_anterior_id INT REFERENCES tutores_academicos(id),
+  tutor_academico_nuevo_id INT REFERENCES tutores_academicos(id),
+  tutor_empresarial_anterior_id INT REFERENCES tutores_empresariales(id),
+  tutor_empresarial_nuevo_id INT REFERENCES tutores_empresariales(id),
+  area_nueva_id SMALLINT REFERENCES areas(id),
+  modalidad_nueva_id SMALLINT REFERENCES modalidades(id),
+  detalle_motivo TEXT NOT NULL,
+  evidencia_nombre VARCHAR(180) NOT NULL DEFAULT '',
+  evidencia_ruta VARCHAR(255) NOT NULL DEFAULT '',
+  estado VARCHAR(12) NOT NULL DEFAULT 'Pendiente' CHECK (estado IN ('Pendiente','Aprobado','Rechazado')),
+  observacion_revision TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX ON reasignaciones (asignacion_id);
+CREATE INDEX ON reasignaciones (estado);
