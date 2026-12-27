@@ -161,3 +161,15 @@ INSERT INTO postulaciones (estudiante_id,vacante_id,telefono_contacto,carta_moti
  (1,2,'0994567812','Interés en desarrollo frontend y APIs REST.','CV_Maria_Lopez.pdf','Aprobada','Postulación aprobada por Talento Humano. Convenio y carta de compromiso listos para inicio.'),
  (1,4,'0994567812','Experiencia académica en redes TCP/IP.','CV_Maria_Lopez.pdf','Pendiente','En validación de requisitos por parte del área de Redes.'),
  (3,3,'0991112233','Formación en gestión de calidad ISO 9001.','CV_Ana_Torres.pdf','Rechazada','Los cupos para el turno matutino fueron cubiertos en la convocatoria previa.');
+
+INSERT INTO asignaciones (estudiante_id,postulacion_id,empresa_id,vacante_id,periodo_id,modalidad_id,tutor_academico_id,tutor_empresarial_id,fecha_inicio,fecha_fin,horas_requeridas,observaciones,estado) VALUES
+ (1,1,6,2,1,2,1,2,'2026-11-15','2027-02-28',240,'Asignación en área de desarrollo frontend híbrido.','En Progreso'),
+ (3,NULL,1,1,1,1,3,1,'2026-10-01','2027-01-31',240,'Práctica industrial presencial en Planta San Eduardo.','En Progreso');
+
+INSERT INTO registros_horas (asignacion_id,fecha,horas,actividad,estado) VALUES
+ (1,'2026-12-10',120,'Desarrollo de componentes UI y consumo de API REST','Aprobado'),
+ (1,'2026-12-20',60,'Pruebas unitarias e integración de formularios','Aprobado'),
+ (2,'2026-12-15',108,'Levantamiento de procesos de control y automatización','Aprobado');
+
+INSERT INTO reasignaciones (asignacion_id,tipo_cambio,motivo_id,tutor_academico_anterior_id,tutor_academico_nuevo_id,detalle_motivo,evidencia_nombre,estado,observacion_revision) VALUES
+ (1,'tutor',1,1,2,'Incompatibilidad entre el turno vespertino de la empresa y el horario de tutoría académica asignado inicialmente.','Horario_Lopez_MF.pdf','Pendiente','');

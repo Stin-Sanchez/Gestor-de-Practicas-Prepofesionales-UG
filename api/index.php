@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use App\Controllers\{CatalogoController, EstudianteController, MaestroController, PostulacionController, VacanteController};
+use App\Controllers\{AsignacionController, CatalogoController, EstudianteController, MaestroController, PostulacionController, ReasignacionController, VacanteController};
 use App\Core\{HttpException, Router};
 
 header('Content-Type: application/json; charset=utf-8');
@@ -29,6 +29,14 @@ $r->add('GET',    '/api/postulaciones',                  [PostulacionController:
 $r->add('POST',   '/api/postulaciones',                  [PostulacionController::class, 'store']);
 $r->add('DELETE', '/api/postulaciones/{id}',             [PostulacionController::class, 'destroy']);
 $r->add('GET',    '/api/postulaciones/{id}/cv',          [PostulacionController::class, 'cv']);
+$r->add('GET',    '/api/asignaciones',                   [AsignacionController::class, 'index']);
+$r->add('POST',   '/api/asignaciones',                   [AsignacionController::class, 'store']);
+$r->add('PUT',    '/api/asignaciones/{id}',              [AsignacionController::class, 'update']);
+$r->add('POST',   '/api/asignaciones/{id}/horas',        [AsignacionController::class, 'horas']);
+$r->add('GET',    '/api/reasignaciones',                 [ReasignacionController::class, 'index']);
+$r->add('POST',   '/api/reasignaciones',                 [ReasignacionController::class, 'store']);
+$r->add('PATCH',  '/api/reasignaciones/{id}',            [ReasignacionController::class, 'resolver']);
+$r->add('GET',    '/api/reasignaciones/{id}/evidencia',  [ReasignacionController::class, 'evidencia']);
 
 try {
     $r->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);

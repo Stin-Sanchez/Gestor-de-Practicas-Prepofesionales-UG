@@ -295,9 +295,13 @@
       } catch (err) { toast(err.message); }
     }
     async function stats() {
-      const [t, a] = await Promise.all([consultar({ perPage: 1 }), consultar({ perPage: 1, estado: 'Activo' })]);
+      const [t, a, asig] = await Promise.all([
+        consultar({ perPage: 1 }),
+        consultar({ perPage: 1, estado: 'Activo' }),
+        api('GET', '/api/asignaciones').catch(() => ({ meta: { enProgreso: '—' } })),
+      ]);
       const v = document.querySelectorAll('.stat-value');
-      v[0].textContent = t.meta.total; v[2].textContent = '—'; v[1].textContent = a.meta.total; v[3].textContent = t.meta.total - a.meta.total;
+      v[0].textContent = t.meta.total; v[1].textContent = a.meta.total; v[2].textContent = asig.meta.enProgreso; v[3].textContent = t.meta.total - a.meta.total;
     }
     const refrescar = () => { cargar(); stats().catch(() => {}); };
 
