@@ -4,30 +4,9 @@
 (function () {
   'use strict';
 
+  const { api, toast, errorTabla, esc } = window.AppUI;
   const $ = id => document.getElementById(id);
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const debounce = (fn, ms = 250) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
-
-  async function api(metodo, url, body) {
-    const esForm = body instanceof FormData;
-    const r = await fetch(url, {
-      method: metodo,
-      headers: body && !esForm ? { 'Content-Type': 'application/json' } : {},
-      body: body ? (esForm ? body : JSON.stringify(body)) : undefined,
-    });
-    const data = await r.json().catch(() => ({}));
-    if (!r.ok) throw Object.assign(new Error(data.error || 'Error de servidor'), { status: r.status, detalles: data.detalles || {} });
-    return data;
-  }
-
-  function toast(msg, tipo = 'danger') {
-    const el = document.createElement('div');
-    el.className = `alert alert-${tipo} position-fixed top-0 end-0 m-3 shadow`;
-    el.style.zIndex = 2000;
-    el.textContent = msg;
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 4500);
-  }
 
   function llenar(sel, items, txtFn = i => i.nombre) {
     const ph = sel.querySelector('option[value=""]');
@@ -237,7 +216,8 @@
     try {
       await Promise.all([cargarTodo(), cargarSolicitudes()]);
     } catch (err) {
-      toast(err.message);
+      errorTabla($('tbodyReasignaciones'), 6, err, () => location.reload());
+      if (err.status < 500) toast(err.message);
     }
   });
 })();

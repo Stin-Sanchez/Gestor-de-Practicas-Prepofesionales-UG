@@ -34,7 +34,7 @@ jobs:
         run: composer install --no-interaction --no-progress --quiet
 
       - name: Lint de sintaxis PHP
-        run: find api app tests -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+        run: find api app database tests -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
 
       - name: Ejecutar pruebas unitarias PHP
         run: |
@@ -87,6 +87,14 @@ jobs:
 
           docker compose -f compose.yaml up -d --build --remove-orphans > /dev/null 2>&1
           docker image prune -f > /dev/null 2>&1
+
+          for i in $(seq 1 15); do
+            if docker compose -f compose.yaml exec -T app php database/migrate.php > /dev/null 2>&1; then
+              break
+            fi
+            sleep 2
+          done
+          docker compose -f compose.yaml exec -T app php database/migrate.php > /dev/null
 
           PORT=$(grep -E '^APP_PORT=' .env | cut -d= -f2 | tr -d '[:space:]' || true)
           PORT="${PORT:-8081}"
