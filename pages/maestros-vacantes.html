@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vacantes y Áreas</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/custom.css" rel="stylesheet">
+</head>
+<body data-page="mae-vacantes" data-section="Maestros" data-catalogs="areas,modalidades">
+  <div class="wrapper">
+    <aside id="sidebar"></aside>
+    <div class="sidebar-overlay"></div>
+    <div class="main-content">
+      <nav id="topbar"></nav>
+      <div class="content">
+        <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div>
+            <h2>Vacantes, Áreas y Modalidades</h2>
+            <p>Oferta oficial de vacantes de prácticas (3FN) y administración de áreas y modalidades.</p>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-primary" id="btnNuevoMaestro"><i class="bi bi-tag me-1"></i>Nuevo Catálogo</button>
+            <button type="button" class="btn btn-primary" id="btnNuevaVacante"><i class="bi bi-plus-lg me-1"></i>Nueva Vacante</button>
+          </div>
+        </div>
+
+        <!-- Panel Vacantes -->
+        <div class="table-container mb-4" id="panelVacantes">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span class="fw-bold"><i class="bi bi-briefcase-fill text-primary me-2"></i>Vacantes Publicadas</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Cargo / Carreras Afines</th>
+                  <th>Empresa / Tutor</th>
+                  <th>Área / Modalidad / Período</th>
+                  <th class="text-center">Cupos</th>
+                  <th>Cierre</th>
+                  <th>Estado</th>
+                  <th class="text-end">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyVacantesAdmin"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Catálogos Áreas / Modalidades -->
+        <ul class="nav nav-tabs mb-3" id="maestroTabs"></ul>
+        <div class="table-container">
+          <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="fw-bold" id="tituloCatalogoActivo">Catálogo</span>
+            <input type="search" class="form-control form-control-sm" id="maestroBuscar" placeholder="Buscar..." style="max-width:260px;">
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead id="maestroHead"></thead>
+              <tbody id="maestroBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="modal fade" id="modalMaestro" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="modalMaestroTitulo">Registro</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+              </div>
+              <form id="formMaestro">
+                <div class="modal-body" id="maestroCampos"></div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                  <button type="submit" class="btn btn-primary"><i class="bi bi-check2 me-1"></i>Guardar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal fade" id="modalVacante" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="modalVacanteTitulo">Vacante</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+              </div>
+              <form id="formVacante">
+                <input type="hidden" id="vacId">
+                <div class="modal-body">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label" for="vacEmpresaId">Empresa <span class="text-danger">*</span></label>
+                      <select class="form-select" id="vacEmpresaId" required></select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="vacTutorId">Tutor Empresarial <span class="text-danger">*</span></label>
+                      <select class="form-select" id="vacTutorId" required></select>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label" for="vacAreaId">Área <span class="text-danger">*</span></label>
+                      <select class="form-select" id="vacAreaId" required></select>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label" for="vacModalidadId">Modalidad <span class="text-danger">*</span></label>
+                      <select class="form-select" id="vacModalidadId" required></select>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label" for="vacPeriodoId">Período Académico <span class="text-danger">*</span></label>
+                      <select class="form-select" id="vacPeriodoId" required></select>
+                    </div>
+                    <div class="col-md-8">
+                      <label class="form-label" for="vacCargo">Cargo / Puesto <span class="text-danger">*</span></label>
+                      <input type="text" class="form-control" id="vacCargo" required>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label" for="vacCupos">Cupos <span class="text-danger">*</span></label>
+                      <input type="number" class="form-control" id="vacCupos" min="0" max="100" required>
+                    </div>
+                    <div class="col-md-8">
+                      <label class="form-label" for="vacUbicacion">Ubicación / Planta <span class="text-danger">*</span></label>
+                      <input type="text" class="form-control" id="vacUbicacion" required>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label" for="vacFechaLimite">Fecha Límite <span class="text-danger">*</span></label>
+                      <input type="date" class="form-control" id="vacFechaLimite" required>
+                    </div>
+                    <div class="col-md-5">
+                      <label class="form-label">Carreras Afines <span class="text-danger">*</span></label>
+                      <div class="border rounded p-2" id="vacCarrerasBox" style="max-height:140px;overflow-y:auto;"></div>
+                    </div>
+                    <div class="col-md-7">
+                      <label class="form-label" for="vacRequisitos">Requisitos (uno por línea) <span class="text-danger">*</span></label>
+                      <textarea class="form-control" id="vacRequisitos" rows="5" required placeholder="Cursando 7mo semestre o superior.&#10;Conocimientos básicos de..."></textarea>
+                    </div>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                  <button type="submit" class="btn btn-primary"><i class="bi bi-check2 me-1"></i>Guardar Vacante</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/maestros.js"></script>
+</body>
+</html>
