@@ -4,29 +4,9 @@
 (function () {
   'use strict';
 
+  const { api, toast, errorTabla, esc } = window.AppUI;
   const $ = id => document.getElementById(id);
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const debounce = (fn, ms = 250) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
-
-  async function api(metodo, url, body) {
-    const r = await fetch(url, {
-      method: metodo,
-      headers: body ? { 'Content-Type': 'application/json' } : {},
-      body: body ? JSON.stringify(body) : undefined,
-    });
-    const data = await r.json().catch(() => ({}));
-    if (!r.ok) throw Object.assign(new Error(data.error || 'Error de servidor'), { status: r.status, detalles: data.detalles || {} });
-    return data;
-  }
-
-  function toast(msg, tipo = 'danger') {
-    const el = document.createElement('div');
-    el.className = `alert alert-${tipo} position-fixed top-0 end-0 m-3 shadow`;
-    el.style.zIndex = 2000;
-    el.textContent = msg;
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 4500);
-  }
 
   function llenar(sel, items, txtFn = i => i.nombre) {
     const ph = sel.querySelector('option[value=""]');
@@ -324,6 +304,9 @@
   document.addEventListener('DOMContentLoaded', () => {
     const p = document.body.dataset.page;
     const init = p === 'asig-asignar' ? asignarPage : p === 'asig-estado' ? estadoPage : null;
-    if (init) init().catch(err => toast(err.message));
+    if (init) init().catch(err => {
+      errorTabla($('tbodyAsignaciones') || $('tbodyEstadoPractica'), p === 'asig-asignar' ? 7 : 8, err, () => location.reload());
+      if (err.status < 500) toast(err.message);
+    });
   });
 })();

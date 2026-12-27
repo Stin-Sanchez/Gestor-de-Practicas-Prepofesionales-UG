@@ -44,7 +44,30 @@ try {
     http_response_code($e->status);
     echo json_encode(['error' => $e->getMessage(), 'detalles' => $e->detalles], JSON_UNESCAPED_UNICODE);
 } catch (Throwable $e) {
-    error_log((string) $e);
-    http_response_code(500);
-    echo json_encode(['error' => 'Error interno del servidor']);
+    $ref = 'ERR-' . strtoupper(bin2hex(random_bytes(3)));
+    error_log("[$ref] " . $e);
+
+    $sqlState = $e instanceof PDOException ? (string) $e->getCode() : '';
+    if (in_array($sqlState, ['42P01', '42703'], true)) {
+        http_response_code(503);
+        echo json_encode([
+            'error' => 'La base de datos tiene una actualización de esquema pendiente.',
+            'accion' => 'Ejecute la migración del sistema (database/migrate.php) y pulse Reintentar.',
+            'referencia' => $ref,
+        ], JSON_UNESCAPED_UNICODE);
+    } elseif (in_array($sqlState, ['08001', '08003', '08006', '57P03'], true)) {
+        http_response_code(503);
+        echo json_encode([
+            'error' => 'No hay conexión con la base de datos en este momento.',
+            'accion' => 'Espere unos segundos y pulse Reintentar.',
+            'referencia' => $ref,
+        ], JSON_UNESCAPED_UNICODE);
+    } else {
+        http_response_code(500);
+        echo json_encode([
+            'error' => 'Ocurrió un error interno inesperado al procesar la solicitud.',
+            'accion' => 'Intente nuevamente o comparta el código de referencia con soporte.',
+            'referencia' => $ref,
+        ], JSON_UNESCAPED_UNICODE);
+    }
 }

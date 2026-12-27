@@ -4,22 +4,11 @@
 (function () {
   'use strict';
 
+  const { api, toast, errorTabla, esc } = window.AppUI;
   const API = '/api/estudiantes';
   const $ = id => document.getElementById(id);
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const iniciales = e => ((e.nombres[0] || '') + (e.apellidos[0] || '')).toUpperCase();
   const debounce = (fn, ms = 300) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
-
-  async function api(metodo, url, body) {
-    const r = await fetch(url, {
-      method: metodo,
-      headers: body ? { 'Content-Type': 'application/json' } : {},
-      body: body ? JSON.stringify(body) : undefined,
-    });
-    const data = await r.json().catch(() => ({}));
-    if (!r.ok) throw Object.assign(new Error(data.error || 'Error de servidor'), { status: r.status, detalles: data.detalles || {} });
-    return data;
-  }
   const consultar = p => api('GET', API + '?' + new URLSearchParams(Object.entries(p).filter(([, v]) => v !== '' && v != null)));
 
   let _cat;
@@ -29,15 +18,6 @@
     sel.innerHTML = '';
     if (ph) sel.appendChild(ph);
     items.forEach(i => sel.add(new Option(txtFn(i), i.id)));
-  }
-
-  function toast(msg, tipo = 'danger') {
-    const el = document.createElement('div');
-    el.className = `alert alert-${tipo} position-fixed top-0 end-0 m-3 shadow`;
-    el.style.zIndex = 2000;
-    el.textContent = msg;
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 4000);
   }
 
   function paginar(ul, meta, ir) {
@@ -141,7 +121,7 @@
         const [a, b] = rango(meta);
         $('infoPaginacion').innerHTML = `Mostrando <strong>${a}</strong> a <strong>${b}</strong> de <strong>${meta.total}</strong> estudiantes registrados`;
         paginar($('ulPaginacion'), meta, cargar);
-      } catch (err) { toast(err.message); }
+      } catch (err) { errorTabla(tbody, 8, err, () => cargar(p)); }
     }
     async function stats() {
       const [t, h, p] = await Promise.all([
@@ -292,7 +272,7 @@
         const [a, b] = rango(meta);
         $('infoPaginacion').innerHTML = `Mostrando <strong id="inicioConteo">${a}</strong> a <strong id="finConteo">${b}</strong> de <strong>${meta.total}</strong> estudiantes`;
         paginar($('ulPaginacion'), meta, cargar);
-      } catch (err) { toast(err.message); }
+      } catch (err) { errorTabla(tbody, 9, err, () => cargar(p)); }
     }
     async function stats() {
       const [t, a, asig] = await Promise.all([
@@ -339,6 +319,10 @@
   document.addEventListener('DOMContentLoaded', () => {
     const p = document.body.dataset.page;
     const init = p === 'est-registro' ? registro : p === 'est-listado' ? listado : null;
-    if (init) init().catch(err => toast(err.message));
+    if (init) init().catch(err => {
+      const tb = $('tbodyEstudiantes') || document.querySelector('#tablaEstudiantes tbody');
+      errorTabla(tb, p === 'est-registro' ? 8 : 9, err, () => location.reload());
+      if (err.status < 500) toast(err.message);
+    });
   });
 })();
